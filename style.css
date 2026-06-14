@@ -1,0 +1,268 @@
+:root {
+	color-scheme: light;
+	font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+	background: #f4efe8;
+	color: #171717;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+body {
+	min-height: 100vh;
+	margin: 0;
+	background:
+		radial-gradient(circle at top left, rgba(232, 157, 96, 0.4), transparent 38rem),
+		#f4efe8;
+}
+
+button,
+a,
+input,
+select {
+	font: inherit;
+}
+
+.app_shell {
+	width: min(100% - 2rem, 52rem);
+	margin: 0 auto;
+	padding: clamp(2rem, 7vw, 5rem) 0;
+}
+
+.app_header {
+	margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+	margin: 0 0 0.35rem;
+	color: #a34127;
+	font-size: 0.78rem;
+	font-weight: 800;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+	margin-top: 0;
+}
+
+h1 {
+	margin-bottom: 0.5rem;
+	font-size: clamp(2.5rem, 9vw, 5rem);
+	line-height: 1;
+}
+
+.description {
+	margin-bottom: 0;
+	color: #625b54;
+}
+
+.search_panel {
+	margin-bottom: 1rem;
+	padding: 1rem 1.25rem;
+	border: 1px solid rgba(23, 23, 23, 0.12);
+	border-radius: 1.25rem;
+	background: rgba(255, 255, 255, 0.78);
+}
+
+.search_panel label {
+	display: block;
+	margin-bottom: 0.5rem;
+	font-size: 0.9rem;
+	font-weight: 800;
+}
+
+.search_controls {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0.65rem;
+}
+
+.search_controls input {
+	min-width: 0;
+	padding: 0.8rem 0.9rem;
+	border: 1px solid #b9afa6;
+	border-radius: 0.8rem;
+	background: #fff;
+}
+
+.search_controls button {
+	padding: 0.8rem 1.1rem;
+	border: 0;
+	border-radius: 0.8rem;
+	background: #a34127;
+	color: #fff;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+.photo_card {
+	overflow: hidden;
+	border: 1px solid rgba(23, 23, 23, 0.12);
+	border-radius: 1.5rem;
+	background: #fff;
+	box-shadow: 0 1.5rem 4rem rgba(74, 48, 32, 0.16);
+}
+
+.image_frame {
+	position: relative;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background: #d8d0c7;
+}
+
+.image_frame img {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;
+}
+
+.loading_message {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding: 1rem;
+	color: #625b54;
+	text-align: center;
+}
+
+.photo_details {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.25rem;
+}
+
+.photo_details h2 {
+	margin-bottom: 0.25rem;
+	font-size: 1.15rem;
+}
+
+.photo_author {
+	margin-bottom: 0;
+	color: #746b63;
+	font-size: 0.9rem;
+}
+
+.photo_link {
+	flex: 0 0 auto;
+	color: #a34127;
+	font-weight: 700;
+	text-underline-offset: 0.2em;
+}
+
+.status_message {
+	min-height: 1.5rem;
+	margin: 1rem 0 0.5rem;
+	color: #9f2d20;
+}
+
+.auto_refresh_panel {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 1rem;
+	padding: 1rem 1.25rem;
+	border: 1px solid rgba(23, 23, 23, 0.12);
+	border-radius: 1.25rem;
+	background: rgba(255, 255, 255, 0.78);
+}
+
+.auto_refresh_panel h2 {
+	margin-bottom: 0.2rem;
+	font-size: 1rem;
+}
+
+.countdown_message {
+	margin-bottom: 0;
+	color: #746b63;
+	font-size: 0.85rem;
+}
+
+.interval_field {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-size: 0.9rem;
+	font-weight: 700;
+}
+
+.interval_input {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.interval_input select {
+	width: 5.5rem;
+	padding: 0.65rem;
+	border: 1px solid #b9afa6;
+	border-radius: 0.7rem;
+	background: #fff;
+}
+
+.auto_refresh_button {
+	padding: 0.75rem 1rem;
+	border: 1px solid #171717;
+	border-radius: 999px;
+	background: transparent;
+	color: #171717;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+.reload_button {
+	width: 100%;
+	padding: 1rem 1.25rem;
+	border: 0;
+	border-radius: 999px;
+	background: #171717;
+	color: #fff;
+	font-weight: 800;
+	cursor: pointer;
+	transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.reload_button:hover {
+	transform: translateY(-2px);
+}
+
+.reload_button:disabled {
+	cursor: wait;
+	opacity: 0.55;
+	transform: none;
+}
+
+@media (max-width: 35rem) {
+	.photo_details {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.auto_refresh_panel {
+		grid-template-columns: 1fr;
+	}
+
+	.search_controls {
+		grid-template-columns: 1fr;
+	}
+
+	.interval_field {
+		justify-content: space-between;
+	}
+
+	.auto_refresh_button {
+		width: 100%;
+	}
+}

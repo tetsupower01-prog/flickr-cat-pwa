@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#171717">
+	<title>Random Cat from Flickr</title>
+	<link rel="manifest" href="manifest.json">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="app_shell">
+		<header class="app_header">
+			<p class="eyebrow">Flickr Photo Gallery</p>
+			<h1>今日の一枚</h1>
+			<p class="description">Flickrからランダムに1枚表示します。</p>
+		</header>
+
+		<form id="search_form" class="search_panel">
+			<label for="search_keyword">検索キーワード</label>
+			<div class="search_controls">
+				<input id="search_keyword" type="search" value="cat kitten" maxlength="60" required>
+				<button id="search_button" type="submit">検索する</button>
+			</div>
+		</form>
+
+		<section class="photo_card" aria-labelledby="photo_title">
+			<div class="image_frame" aria-busy="true">
+				<div id="loading_message" class="loading_message">画像を読み込んでいます...</div>
+				<img id="cat_image" alt="" hidden>
+			</div>
+
+			<div class="photo_details">
+				<div>
+					<h2 id="photo_title">Flickrの画像</h2>
+					<p id="photo_author" class="photo_author"></p>
+				</div>
+				<a id="photo_link" class="photo_link" href="https://www.flickr.com/" target="_blank" rel="noopener noreferrer">
+					Flickrで見る
+				</a>
+			</div>
+		</section>
+
+		<p id="status_message" class="status_message" role="status" aria-live="polite"></p>
+		<section class="auto_refresh_panel" aria-labelledby="auto_refresh_title">
+			<div>
+				<h2 id="auto_refresh_title">自動更新</h2>
+				<p id="countdown_message" class="countdown_message">停止中</p>
+			</div>
+			<label class="interval_field" for="interval_seconds">
+				<span>更新間隔</span>
+				<span class="interval_input">
+					<select id="interval_seconds">
+						<option value="10">10秒</option>
+						<option value="20">20秒</option>
+						<option value="30" selected>30秒</option>
+					</select>
+				</span>
+			</label>
+			<button id="auto_refresh_button" class="auto_refresh_button" type="button">
+				自動更新を開始
+			</button>
+		</section>
+		<button id="reload_button" class="reload_button" type="button">
+			別の画像を見る
+		</button>
+	</main>
+
+	<script src="app.js"></script>
+</body>
+</html>
